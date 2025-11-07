@@ -1,22 +1,39 @@
-import logo from './logo.svg';
 import './App.css';
 
 function App() {
+  // Javascript code
+
+  const user = {
+    name: "Beni Nzau",
+    age: 25,
+    email : "nbimpula@gmail.com",
+    hobbies: ["Musique", "Football", "Lecture"]
+  };
+  // Fonction pour determiner le style base sur l'age de l'utilisateur
+  const getAgeStyle = (age) =>  {
+    if (age < 18){
+      return {background: "red"};
+    } else if ( age < 25){
+      return {background: "yellow"};
+    } else {
+      return {background: "green"};
+    }
+  }
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h3>Carte Utilisateur</h3>
+        <div className='user-card' style={getAgeStyle(user.age)}>
+          
+            <div>Nom : {user.name}</div>
+            <div>Age : {user.age}</div>
+            <div>Email : {user.email}</div>
+          
+          {user.hobbies.map((hobby, index) => (
+            <div key={index} className='hobby'>{hobby}</div>
+          ))}
+        </div>
       </header>
     </div>
   );
